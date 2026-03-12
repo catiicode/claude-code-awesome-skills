@@ -1,6 +1,6 @@
 ---
 name: effective-cpp
-description: Use this skill when developing, reviewing, or discussing C++ code. Provides prioritized best practices and anti-pattern detection from Effective C++, More Effective C++, and Effective Modern C++ by Scott Meyers. Trigger when user works on C++ projects, writes C++ classes, manages resources, uses templates, move semantics, lambdas, concurrency, or asks about C++ best practices and idioms.
+description: Use this skill when writing, reviewing, refactoring, or debugging C++ code — especially when the task involves class design, resource management (RAII, smart pointers, new/delete), inheritance hierarchies (virtual destructors, NVI, slicing), move semantics (std::move, std::forward, noexcept), templates (SFINAE, CRTP, type traits), exception safety, concurrency (std::atomic vs volatile, std::thread, std::async), or any C++ best practices question. Provides prioritized rules and anti-pattern detection from Scott Meyers' Effective C++, More Effective C++, and Effective Modern C++. Trigger this skill whenever user mentions C++ classes, constructors/destructors, copy/move operations, Rule of Five/Zero, const correctness, smart pointer ownership, polymorphism, or asks for C++ code review. Do NOT trigger for pure C (C89/C99), build tools (CMake/Make), test frameworks (GTest), or other languages.
 version: 1.0.0
 ---
 
@@ -66,6 +66,7 @@ When reviewing C++ code, flag these patterns immediately:
 | Two `shared_ptr` from same raw ptr | Double control block / double-free | `make_shared` or copy existing `shared_ptr` → [Iron #8] |
 | Joinable `std::thread` at scope exit | `std::terminate()` | RAII thread guard → [references/concurrency.md] |
 | `#define` constants/macros | No scope, no type safety | `constexpr` + `inline` functions → [references/class-design.md] |
+| `auto x = {val}` in C++11 | Deduces `initializer_list`, not intended type | Use `auto x = val;` or explicit type → [references/exceptions-interop.md] |
 | C-style casts `(int*)ptr` | Hides intent, error-prone | `static_cast`/`const_cast`/etc. → [references/exceptions-interop.md] |
 
 ---

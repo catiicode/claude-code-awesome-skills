@@ -142,8 +142,8 @@ public:
     }
     ~FileWriter() {
         if (!closed_) {
-            try { fclose(f_); }
-            catch (...) { /* log and swallow */ }
+            fflush(f_);  // best-effort, ignore errors in dtor
+            fclose(f_);
         }
     }
 };
@@ -397,8 +397,8 @@ auto copy = std::move(title);  // copies! const rvalue → copy ctor
 
 // WRONG — moving too early
 void process(std::string name) {
-    log(std::move(name));   // name is now empty
-    save(name);             // UB or empty string!
+    log(std::move(name));   // name is now in moved-from state
+    save(name);             // BUG: name is valid but unspecified (likely empty)
 }
 
 // CORRECT — move on LAST use only

@@ -125,7 +125,7 @@ public:
 };
 ```
 
-**Explicit constructors [MEC-5]:**
+**Explicit constructors [MEC-5, EC-18]:**
 ```cpp
 // WRONG — allows implicit conversion
 class Rational {

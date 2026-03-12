@@ -15,7 +15,7 @@
 ## 文件结构
 
 ```
-cpp-skill/
+effective-cpp/
 ├── README.md                              ← 本文件
 ├── SKILL.md                               ← 主文档 (~200行，自动加载)
 └── references/                            ← 详细参考 (按需加载)
@@ -29,23 +29,35 @@ cpp-skill/
     └── exceptions-interop.md              异常安全、C互操作、类型推导
 ```
 
-## 安装方式：项目级安装（推荐）
+## 触发场景
 
-将 skill 安装到特定项目中，仅在该项目下生效，不影响其他项目。
+Skill 会在以下场景自动触发：
 
-### 方法一：直接复制
+- 编写、审查、重构或调试 **C++ 代码**
+- 涉及类设计、资源管理（RAII、智能指针、new/delete）
+- 继承层次设计（虚析构函数、NVI、防止切片）
+- 移动语义（std::move、std::forward、noexcept）
+- 模板编程（SFINAE、CRTP、type traits）
+- 异常安全、并发编程（atomic vs volatile）
+- 任何 C++ 最佳实践相关问题
 
-将本目录下的 `SKILL.md` 和 `references/` 复制到目标项目的 `.claude/skills/effective-cpp/` 目录：
+**不会触发**：纯 C 语言（C89/C99）、构建工具（CMake/Make）、测试框架（GTest）、其他编程语言。
+
+## 安装方式
+
+### 方法一：直接复制（推荐）
+
+将 `SKILL.md` 和 `references/` 复制到目标项目的 `.claude/skills/effective-cpp/` 目录：
 
 ```bash
 # 在目标项目根目录下执行
 mkdir -p .claude/skills/effective-cpp/references
 
-cp /path/to/cpp-skill/SKILL.md .claude/skills/effective-cpp/
-cp /path/to/cpp-skill/references/*.md .claude/skills/effective-cpp/references/
+cp /path/to/effective-cpp/SKILL.md .claude/skills/effective-cpp/
+cp /path/to/effective-cpp/references/*.md .claude/skills/effective-cpp/references/
 ```
 
-最终目标项目结构：
+安装后目标项目结构：
 
 ```
 your-project/
@@ -69,10 +81,8 @@ your-project/
 
 ### 方法二：脚本安装
 
-在目标项目根目录运行以下命令（将 `SOURCE` 替换为本 skill 的实际路径）：
-
 ```bash
-SOURCE="/path/to/cpp-skill"
+SOURCE="/path/to/effective-cpp"
 TARGET=".claude/skills/effective-cpp"
 
 mkdir -p "$TARGET/references"
@@ -84,47 +94,27 @@ echo "Installed to $TARGET"
 
 ### 方法三：Git Submodule（团队共享）
 
-如果本 skill 托管在 Git 仓库中，可作为 submodule 引入：
-
 ```bash
 git submodule add <repo-url> .claude/skills/effective-cpp
 ```
 
 ## 版本控制
 
-### 推荐：提交到项目仓库
-
-将 `.claude/skills/` 提交到 Git，使团队所有成员自动获得该 skill：
+**推荐：提交到项目仓库**，使团队所有成员自动获得该 skill：
 
 ```bash
 git add .claude/skills/effective-cpp/
 git commit -m "Add Effective C++ development skill"
 ```
 
-### 可选：仅个人使用
-
-如果不希望提交到团队仓库，在 `.gitignore` 中添加：
-
-```
-.claude/skills/
-```
-
-## 验证安装
-
-1. 在安装了 skill 的项目目录下启动 Claude Code
-2. 开始编写或讨论 C++ 代码
-3. Claude 会自动识别并应用该 skill 的指导规则
-
-可以通过以下方式验证 skill 是否生效：
-- 向 Claude 提问 "review this C++ class for best practices"
-- 编写一个带有已知反模式的 C++ 类，观察 Claude 是否识别并指出问题
+如果不希望提交到团队仓库，在 `.gitignore` 中添加 `.claude/skills/`。
 
 ## 工作原理
 
-1. **自动加载**：当在项目中启动 Claude Code 时，`SKILL.md` 主文档（~200 行）自动注入上下文
-2. **反模式识别**：主文档包含 14 个常见代码异味的快速识别表，Claude 在审查代码时自动检测
+1. **自动加载**：启动 Claude Code 时，`SKILL.md` 主文档（~200 行）自动注入上下文
+2. **反模式识别**：主文档包含 15 个常见代码异味的快速识别表，Claude 在审查代码时自动检测
 3. **场景检查清单**：针对 8 个常见开发场景（创建类、资源管理、继承设计等）提供逐项检查
-4. **按需深入**：当涉及具体主题时，Claude 读取对应的 `references/` 文件获取详细代码示例
+4. **按需深入**：当涉及具体主题时，Claude 读取对应的 `references/` 文件获取详细代码示例和解释
 
 ## 优先级体系
 

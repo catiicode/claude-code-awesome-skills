@@ -23,7 +23,7 @@ Detailed guidance for C++ performance patterns, compilation dependencies, and op
 
 ```cpp
 // WRONG — constructed even if exception is thrown
-void process(const std::string& input) {
+std::string process(const std::string& input) {
     std::string result;              // default-constructed
     if (!isValid(input))
         throw std::invalid_argument("bad input");
@@ -32,7 +32,7 @@ void process(const std::string& input) {
 }
 
 // CORRECT — defined only when needed, with initializer
-void process(const std::string& input) {
+std::string process(const std::string& input) {
     if (!isValid(input))
         throw std::invalid_argument("bad input");
     std::string result = transform(input);  // one construction, no waste
@@ -217,7 +217,7 @@ public:
     CowString(const CowString& other) : data_(other.data_) {}  // cheap: share
 
     char& operator[](size_t i) {
-        if (!data_.unique()) {
+        if (data_.use_count() > 1) {
             data_ = std::make_shared<std::string>(*data_);  // copy on write
         }
         return (*data_)[i];
